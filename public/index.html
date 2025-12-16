@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BMI Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>BMI Calculator</h1>
+    
+    <form action="/calculate-bmi" method="POST" onsubmit="return validateForm()">
+      <div class="input-group">
+        <label for="weight">Weight (kg)</label>
+        <input type="number" step="0.01" name="weight" id="weight" placeholder="Enter weight in kilograms" required min="0.1">
+      </div>
+      
+      <div class="input-group">
+        <label for="height">Height (m)</label>
+        <input type="number" step="0.01" name="height" id="height" placeholder="Enter height in meters" required min="0.1">
+      </div>
+      
+      <button type="submit" class="calculate-btn">Calculate BMI</button>
+    </form>
+    
+    <div class="info-box">
+      <h3>BMI Categories:</h3>
+      <ul>
+        <li><span class="underweight">Underweight</span>: BMI &lt; 18.5</li>
+        <li><span class="normal">Normal weight</span>: 18.5 ≤ BMI &lt; 24.9</li>
+        <li><span class="overweight">Overweight</span>: 25 ≤ BMI &lt; 29.9</li>
+        <li><span class="obese">Obese</span>: BMI ≥ 30</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    function validateForm() {
+      const weight = document.getElementById('weight').value;
+      const height = document.getElementById('height').value;
+      
+      if (weight <= 0 || height <= 0) {
+        alert('Please enter positive numbers for weight and height.');
+        return false;
+      }
+      return true;
+    }
+  </script>
+</body>
+</html>
